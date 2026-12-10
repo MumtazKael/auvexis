@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUVEXIS — Web Design Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #05050a;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.poster {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 35px 25px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 15%, #39207855, transparent 40%),
+    radial-gradient(ellipse at 10% 80%, #5426a533, transparent 35%),
+    #090912;
+}
+
+.glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: #7745ff;
+  filter: blur(120px);
+  opacity: .22;
+  top: 140px;
+  right: -100px;
+  pointer-events: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #906bff;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #c5adff;
+  font-size: 29px;
+  font-weight: 900;
+  box-shadow: 0 0 22px #7745ff30;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.brand-sub {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #a78bfa;
+  margin-top: 4px;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 65px;
+  padding: 9px 14px;
+  border: 1px solid #7048bb;
+  border-radius: 30px;
+  color: #c2aaff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  background: #7048bb16;
+}
+
+h1 {
+  font-size: clamp(39px, 10vw, 54px);
+  line-height: 1.08;
+  font-weight: 900;
+  margin-top: 25px;
+  letter-spacing: -2px;
+}
+
+h1 span {
+  color: #a78bfa;
+}
+
+.description {
+  color: #aaa8bc;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 20px;
+  max-width: 340px;
+}
+
+.visual {
+  margin-top: 35px;
+  padding: 22px;
+  border: 1px solid #37304e;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #171326, #0d0d17);
+  box-shadow: 0 15px 50px #0008;
+}
+
+.visual-top {
+  display: flex;
+  justify-content: space-between;
+  color: #9e91c4;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.mockup {
+  margin-top: 20px;
+  height: 130px;
+  border-radius: 12px;
+  padding: 17px;
+  background:
+    radial-gradient(circle at 80% 30%, #8959ff66, transparent 40%),
+    linear-gradient(120deg, #25203b, #11111d);
+  border: 1px solid #514075;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mockup small {
+  color: #bba8ff;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.mockup strong {
+  font-size: 23px;
+  margin-top: 8px;
+  letter-spacing: -1px;
+}
+
+.mockup p {
+  color: #aaa3bc;
+  font-size: 9px;
+  margin-top: 7px;
+}
+
+.services {
+  margin-top: 35px;
+}
+
+.section-title {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a78bfa;
+  margin-bottom: 16px;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.service {
+  background: #12111d;
+  border: 1px solid #29253b;
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.service .number {
+  color: #a78bfa;
+  font-size: 10px;
+}
+
+.service h3 {
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.service p {
+  color: #9290a3;
+  font-size: 10px;
+  margin-top: 7px;
+  line-height: 1.6;
+}
+
+.price {
+  margin-top: 28px;
+  border: 1px solid #6543a8;
+  border-radius: 17px;
+  padding: 20px;
+  background: linear-gradient(110deg, #211638, #12101c);
+}
+
+.price small {
+  color: #b8a1f8;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.price h2 {
+  font-size: 34px;
+  margin-top: 8px;
+}
+
+.price h2 span {
+  color: #b49aff;
+}
+
+.price p {
+  color: #aaa4bd;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.contact {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+
+.contact p {
+  font-size: 11px;
+  color: #aaa8bc;
+  margin-top: 10px;
+}
+
+.whatsapp {
+  display: block;
+  margin-top: 20px;
+  padding: 17px;
+  background: linear-gradient(100deg, #8055ed, #5b36bd);
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 28px #7548df44;
+  transition: .3s;
+}
+
+.whatsapp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px #7548df77;
+}
+
+.phone {
+  color: #b8a5e8;
+  font-size: 11px;
+  margin-top: 14px;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid #292537;
+  margin-top: 30px;
+  padding-top: 18px;
+  color: #777386;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@media (min-width: 600px) {
+  .poster {
+    margin: 25px auto;
+    border: 1px solid #28223a;
+    border-radius: 22px;
+    min-height: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="poster">
+
+<div class="glow"></div>
+
+<header>
+  <div class="logo">A</div>
+  <div>
+    <div class="brand">AUVEXIS</div>
+    <div class="brand-sub">WEB DESIGN STUDIO</div>
+  </div>
+</header>
+
+<div class="tag">✦ DIGITAL EXPERIENCE STUDIO</div>
+
+<h1>
+  YOUR BUSINESS<br>
+  DESERVES A<br>
+  <span>BETTER WEBSITE.</span>
+</h1>
+
+<p class="description">
+  Kami membantu bisnis dan brand membangun
+  identitas digital melalui website modern,
+  elegan, dan profesional.
+</p>
+
+<div class="visual">
+  <div class="visual-top">
+    <span>AUVEXIS DESIGN</span>
+    <span>01 / 03</span>
+  </div>
+
+  <div class="mockup">
+    <small>CREATIVE DIGITAL SOLUTION</small>
+    <strong>Build Your Online Presence.</strong>
+    <p>Modern design. Better experience.</p>
+  </div>
+</div>
+
+<section class="services">
+  <div class="section-title">WHAT WE OFFER</div>
+
+  <div class="service-list">
+    <div class="service">
+      <div class="number">01 /</div>
+      <h3>Landing Page</h3>
+      <p>Website promosi untuk produk dan bisnis.</p>
+    </div>
+
+    <div class="service">
+      <div class="number">02 /</div>
+      <h3>Business Website</h3>
+      <p>Website profesional untuk brand kamu.</p>
+    </div>
+
+    <div class="service">
+      <div class="number">03 /</div>
+      <h3>Personal Website</h3>
+      <p>Website portofolio dan profil pribadi.</p>
+    </div>
+
+    <div class="service">
+      <div class="number">04 /</div>
+      <h3>Custom Design</h3>
+      <p>Desain website sesuai kebutuhan.</p>
+    </div>
+  </div>
+</section>
+
+<div class="price">
+  <small>START YOUR DIGITAL JOURNEY</small>
+  <h2>FROM <span>Rp300K</span></h2>
+  <p>Harga menyesuaikan kebutuhan dan kompleksitas website.</p>
+</div>
+
+<section class="contact">
+  <h2>LET'S BUILD SOMETHING.</h2>
+  <p>Ready to take your business to the next level?</p>
+
+  <a class="whatsapp"
+     href="https://wa.me/6289532770565?text=Halo%20AUVEXIS%2C%20saya%20tertarik%20membuat%20website."
+     target="_blank">
+     CONTACT US ON WHATSAPP ↗
+  </a>
+
+  <div class="phone">+62 895-3277-0565</div>
+</section>
+
+<footer>
+  AUVEXIS © 2026 — ALL RIGHTS RESERVED
+</footer>
+
+</main>
+</body>
+</html>
